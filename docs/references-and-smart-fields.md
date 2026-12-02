@@ -480,7 +480,8 @@ comb        := "&" (and) | "|" (or)
 
 **Rules to follow:**
 - **Wrap both sides of every `&` or `|` in parentheses**, and combine only **two** conditions per level. Nest for more: `(({{a}} = 1) & ({{b}} = 2)) & ({{c}} = 3)`. An unparenthesised `a = 1 & b = 2` is split at the first `=` and does not work.
-- **Watch for operator characters in values.** A substituted value containing `& | ( ) = < > ! ~` can change the structure of the condition. The editor warns: `A value contains & | ( or ) outside a token – the filter may not evaluate as written.`
+- **A substituted value is data, never filter syntax.** Operator and bracket characters inside the value of a `{{…}}` token (`& | ( ) = < > ! ~ ^ $ '`) are compared as text, so `{{x_xml}} ~ Invoice` works on a whole XML or JSON document. Only what is written in the condition itself is parsed. This holds for Decision, While Loop, `rules` conditions and `{#if#}`. Consequences: a value of `true`/`false` still works as a boolean (`!{{x_flag}}`, `({{a}}) & ({{b}})`); a value that holds a sub-expression (`5>3`) or starts with `!` is **not** evaluated as an expression or a negation; a value that is literally `''` is that two-character text, not the empty string. (Before CHN-651 such characters in a value could cut the condition off or supply its operator.)
+- **Operator characters you type as a literal are still syntax.** `{{x_name}} = A&B` or `{{x_text}} ~ (draft)` does not compare against `A&B` / `(draft)`. Put such a text into a SmartField (e.g. with Create Element) and compare token against token. The editor warns: `A value contains & | ( or ) outside a token – the filter may not evaluate as written.`
 - **Unresolvable conditions.** A text that matches no rule evaluates to **false**. In `{#if#}`, an unresolvable token also makes the condition false (4.4).
 
 **Editor messages** (shown when the builder can't load the string):

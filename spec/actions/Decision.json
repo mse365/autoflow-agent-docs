@@ -33,7 +33,7 @@
   "rules": [],
   "notes": [
     "No editor or publish checks exist for this step, and nothing checks the condition syntax. A malformed or empty condition evaluates to false at runtime (no error).",
-    "The condition is evaluated on the RESOLVED text (placeholders already replaced by values). If a resolved value itself contains operator characters (= < > ~ & | ! ( ) ^ $), the evaluation can be wrong. Prefer comparing values that cannot contain those characters.",
+    "A resolved placeholder value is data, never filter syntax: operator and bracket characters inside a value (= < > ~ & | ! ( ) ^ $ ') are compared as text. Only operators written in the condition are operators. A value that is true/false still works as a boolean; a value holding a sub-expression (5>3) or starting with ! is not evaluated as an expression or a negation.",
     "Operator detection is by fixed priority, not by position: ^= $= >= <= != ~ = > < & |. The first operator in that list that appears anywhere in a single comparison is used, and the text is split at its first occurrence.",
     "Numeric comparison is used when BOTH operands parse as decimals; otherwise the operands are compared as text (case-sensitive). Quotes are NOT stripped from operands except the special empty literal '' - write text literals bare: {{trigger_Rec.status}} = Released.",
     "Leading and trailing spaces around operands are trimmed.",

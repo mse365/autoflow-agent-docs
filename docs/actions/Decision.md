@@ -93,7 +93,7 @@ None from the step itself. A condition that cannot be parsed evaluates to `false
 
 ## Gotchas
 
-- The expression is evaluated **after** substitution. If a substituted value contains operator or bracket characters (`= < > ~ & | ! ( ) ^ $`), the result can be wrong.
+- A substituted value is **data, never filter syntax**: operator or bracket characters inside a value (`= < > ~ & | ! ( ) ^ $ '`) are compared as text, so `{{slug_xml}} ~ Invoice` works on a whole XML or JSON document. Only the operators written in `condition` itself are operators. A value that is `true` or `false` still works as a boolean. A value that holds a sub-expression (`5>3`) or starts with `!` is **not** evaluated as an expression or a negation; write the comparison or the `!( ... )` in the condition. (Before the fix of CHN-651 such characters in a value could cut the condition off or change its operator.)
 - `a = 1 & b = 2` without parentheses is read as one comparison and gives the wrong answer. Always parenthesise both sides of `&` and `|`.
 - `!abc`, where the operand is not a boolean, evaluates to **true**. Only negate parenthesised expressions: `!( ... )`.
 - When control leaves the Decision's branch, the outputs of the steps inside that branch are deleted. Steps after the Decision cannot reference outputs produced inside a branch.
