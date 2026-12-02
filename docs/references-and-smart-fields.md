@@ -171,7 +171,7 @@ Some configuration keys don't take text. They take a **selector**: exactly one b
 There are two ways to iterate:
 
 - **For Each step.** Inside its body, use `{{<forEachSlug>_currentItem}}` (a reference or a value, mirroring the selector's type), `{{<forEachSlug>_currentItem.<field>}}`, `{{<forEachSlug>_iteration}}` and `{{<forEachSlug>_total}}`.
-- **`{#for#}` inside a text** (section 4.4). Inside the block, write the **same selector path** you iterate over, extended with fields: `{#for {{trigger_Rec.SalesLines}}#}{{trigger_Rec.SalesLines.description}}{#endfor#}`. The resolver rebinds that prefix to the current row. `{#for#}` only iterates records: over a value array it produces nothing. Use the For Each step for value collections.
+- **`{#for#}` inside a text** (section 4.4). Inside the block, write the **same selector path** you iterate over, extended with fields: `{#for {{trigger_Rec.SalesLines}}#}{{trigger_Rec.SalesLines.description}}{#endfor#}`. The resolver rebinds that prefix to the current row. Over a value array, the bare selector is the current value: `{#for {{x_items}}#}{{x_items}}{#endfor#}`.
 
 ### 1.8 `smartFieldDefs`: the flow-level path definitions
 
@@ -393,8 +393,9 @@ for-block := "{#for " "{{" selector "}}" [ "[" indexVar "]" ] "#}" text "{#endfo
 - **SmartDates `[@…@]` and aggregates such as `sum({{list}})` are not evaluated inside an `{#if …#}` / `{#elseif …#}` condition.** Only `{{…}}` and `[[…]]` are. To use one, compute it in an earlier step, or use a Decision step: its condition key goes through the full pipeline.
 
 **Loops.**
-- The selector must be braced, as in 1.6. It can be a flat reference array, a single reference, or a dotted relation. A value array produces nothing.
+- The selector must be braced, as in 1.6. It can be a flat reference array, a single reference, a dotted relation, or a flat value array (a selector without a dot).
 - Inside the body, refer to the current row with the same path, written exactly as in the selector (no extra spaces). Nested `{#for#}` blocks over child paths work.
+- Over a value array, the selector itself is the current value inside the body: `{#for {{x_items}}[i]#}{{i}}: {{x_items}}{#endfor#}`. There are no fields to append.
 - `[i]` gives a 1-based counter, available as `{{i}}`. The index name must not be the name of a reference.
 - An unbraced selector or an empty set produces **nothing** for the block. A `{#for#}` without a matching `{#endfor#}` drops the block **and all text after it**.
 

@@ -60,7 +60,7 @@
       "indexBase": 1,
       "notes": [
         "A space must separate if/elseif/for from their parameter; an unknown tag is kept as literal text.",
-        "{#for#} iterates records only (reference array, single reference, dotted relation); a value array produces nothing.",
+        "{#for#} iterates records (flat reference array, single reference, dotted relation) and flat value arrays (a selector without a dot); inside a value loop the bare {{selector}} is the current value.",
         "A {#for#} without a matching {#endfor#} drops the block and all text after it."
       ]
     },
