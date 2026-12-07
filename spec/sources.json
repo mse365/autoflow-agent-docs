@@ -34,6 +34,7 @@
     "Parser": "AutoFlow",
     "PdfPrint": "AutoFlow",
     "PdfReturn": "AutoFlow",
+    "PinExecution": "AutoFlow",
     "PreventPageClose": "AutoFlow",
     "ReadTaskRepeater": "AutoFlow",
     "RenameRecord": "AutoFlow",
