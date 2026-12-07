@@ -61,6 +61,7 @@ Machine-readable list: [`spec/index.json`](../../spec/index.json). The step page
 | Insert Record | `5564405` |  |  | [InsertRecord](InsertRecord.md) |
 | Modify Multiple Records | `5564433` |  |  | [ModifyAll](ModifyAll.md) |
 | Modify Record | `5564406` |  |  | [ModifyRecord](ModifyRecord.md) |
+| Pin Execution | `5564434` |  |  | [PinExecution](PinExecution.md) |
 | Rename Record | `5564408` |  |  | [RenameRecord](RenameRecord.md) |
 | Set Dimension Values | `5564558` |  |  | [SetDimensionValues](SetDimensionValues.md) |
 
