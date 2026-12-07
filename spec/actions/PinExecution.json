@@ -16,7 +16,7 @@
       "enum": null,
       "maxLength": null,
       "smart": "record",
-      "description": "SmartField reference to the record the execution is pinned to, written as one placeholder in double braces, e.g. \"{{trigger_Rec}}\" or \"{{FindInvoices_results}}\". It must resolve to a Reference (RecordId) in the flow context; surrounding whitespace is ignored. A new step in the editor is prefilled with the first record reference the flow offers (normally the trigger's record)."
+      "description": "SmartField reference to the record the execution is pinned to, written as one placeholder in double braces, e.g. \"{{trigger_Rec}}\" or \"{{FindInvoices_results}}\". It must resolve to a Reference (RecordId) in the flow context; surrounding whitespace is ignored. A new step in the editor is prefilled with the trigger's record if the trigger provides one, and left empty otherwise."
     }
   ],
   "outputs": [],
@@ -50,7 +50,7 @@
   "notes": [
     "Inside a sub-flow (Run SubFlow) the TOP-LEVEL execution is pinned, i.e. the outermost calling flow. A flow started by a Start Flow step is its own top-level execution.",
     "One execution can be pinned to any number of records: use the step several times, or inside a For Each. Pinning the same execution to the same record again changes nothing.",
-    "Users see the pins in the 'Pinned Executions' factbox on every page with the Start Flow action and on the Incoming Document card and list, newest execution first: flow name (opens the execution), color-coded status, last log entry (opens the log entry). The factbox is hidden while a record has no pin.",
+    "Users see the pins in the 'AutoFlow Executions' factbox on every page with the Start Flow action and on the Incoming Document card and list, newest execution first, one card each: flow name and color-coded status badge, then the last log entry (opens the log entry); the card itself opens the execution. The factbox is hidden while a record has no pin.",
     "A pin lives as long as its execution: deleting the execution (manually or by the execution clean-up) deletes its pins. There is no unpin step.",
     "Free on every licence. The step needs no permission set: it works in the session of whoever triggered the flow.",
     "To read pins in a flow, use Find Records on table 5564276 'mse365 AF-CO Execution Pin' (fields: 1 Table No., 2 Record SystemId, 3 Execution Entry No., 4 Record ID)."

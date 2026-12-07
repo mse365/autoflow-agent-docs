@@ -3,7 +3,7 @@
 
 [← All actions](README.md)
 
-Pins the running flow execution to a record. Users see it in the **Pinned Executions** factbox of the record, with its status and last log entry, and open it from there.
+Pins the running flow execution to a record. Users see it in the **AutoFlow Executions** factbox of the record, as a card with its status and last log entry, and open it from there.
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ The factbox appears on every page with the *Start Flow* action and on the *Incom
 
 | key | type | required | default | description |
 |---|---|---|---|---|
-| `reference` | string | yes | `""` | One SmartField placeholder that resolves to a record reference, e.g. `"{{trigger_Rec}}"`. A new step in the editor is prefilled with the first record reference the flow offers (normally the trigger's record). |
+| `reference` | string | yes | `""` | One SmartField placeholder that resolves to a record reference, e.g. `"{{trigger_Rec}}"`. A new step in the editor is prefilled with the trigger's record if the trigger provides one, and left empty otherwise. |
 
 ## Outputs
 
