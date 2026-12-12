@@ -18,6 +18,8 @@ Starts the flow on demand: from the flow itself, from another flow (Start flow s
 
 Every start creates one pending execution and its own Job Queue entry in the caller's transaction (one execution per record when the flow runs on a table). Interactive starts (flow card, Flow Workspace, page action) then commit and follow the run in a wait dialog – or, with `openExecution` Always and a single run, on its execution card, which opens right away. Extensions starting the flow choose a mode: wait with dialog, wait silently, fire and forget (nothing committed, runs once the caller commits), or inline (commits, then runs the whole flow in the caller's session with no Job Queue). Queued runs commit after every step. No recurring Job Queue entry is created on publish.
 
+A user whose session cannot schedule background tasks (a partner with delegated admin access, or with the AutoFlow Setup option **Run flows in user session**) gets the Job Queue entry **On Hold** instead, and the run happens in their own session, exactly as the Job Queue would run it (commit after every step): the wait dialog, the flow card and the page action run it before they follow it. A step that waits for a later time (Sleep) or a task cannot continue in the session; its entry stays on hold until a licensed user starts it or the user chooses **Run in This Session** on the execution card.
+
 When `tableNo` is set, starting from the flow card shows a filter page for that table and starts one execution per matching record. With more than one record you are asked to confirm.
 
 ## Configuration
