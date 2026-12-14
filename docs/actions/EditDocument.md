@@ -75,12 +75,12 @@ Add a note to every invoice line of an e-invoice XML and hand the result back to
 ```json
 {
   "id": "e1", "type": "action", "action": 5564561, "slug": "EditLines",
-  "description": "Edit XML Document",
+  "description": "Edit XML Document", "iconUrl": "https://statics.autoflow.mse365.de/icons/file-pencil.svg",
   "configuration": { "format": "XML", "document": "{{trigger_Xml}}", "mode": "foreach", "operations": [], "path": "//cac:InvoiceLine" },
   "outputs": [],
   "edges": [ { "id": "edge1", "value": "for-each", "description": "for each match", "steps": [
     { "id": "e2", "type": "action", "action": 5564561, "slug": "EditLine",
-      "description": "Edit XML Document",
+      "description": "Edit XML Document", "iconUrl": "https://statics.autoflow.mse365.de/icons/file-pencil.svg",
       "configuration": { "format": "XML", "document": "{{EditLines_item}}", "mode": "changes",
         "operations": [ { "op": "insert", "path": "/InvoiceLine", "position": "last", "value": "<cbc:Note>Line {{EditLines_index}} of {{EditLines_total}}</cbc:Note>" } ],
         "path": "" },
