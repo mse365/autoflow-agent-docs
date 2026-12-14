@@ -141,6 +141,7 @@ Classify an incoming document, then branch on the answers:
   "action": 5564430,
   "description": "Classify document",
   "slug": "Classify",
+  "iconUrl": "https://statics.autoflow.mse365.de/icons/intelligence.svg",
   "terminating": false,
   "configuration": {
     "mode": "classify",
