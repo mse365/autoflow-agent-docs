@@ -55,7 +55,7 @@ The same document can also be edited in place with **Edit flow definition (JSON)
 | `trigger` | integer | yes | Trigger enum ordinal. See [triggers/README.md](triggers/README.md). |
 | `description` | string | yes | Label on the canvas. |
 | `slug` | string | yes | Always `"trigger"`. Downstream steps reference trigger outputs as `{{trigger_<output>}}`. |
-| `iconUrl` | string | recommended | The trigger's standard icon. Used for display only. When AutoFlow Intelligence or the MCP `create_draft` tool saves a flow, a missing or empty `iconUrl` is filled with the step's standard icon; file import and the Flow API store it as written. |
+| `iconUrl` | string | recommended | The trigger's standard icon. Used for display only. When AutoFlow Intelligence or the MCP `create_draft` tool saves a flow, `iconUrl` is set to the step's standard icon (kept as written only for a step without one, e.g. not installed here); file import and the Flow API store it as written. |
 | `configuration` | object | yes | Trigger-specific; see the trigger's page. Use `{}` when it has none. |
 | `outputs` | array | yes | What the trigger exposes to later steps. **Generate these exactly as documented** on the trigger's page, because reference resolution and the field pickers read them. |
 | `level` | integer | no | Written as `0`. The engine ignores stored `level` values (see [Nesting](#nesting-edges-and-execution-order)). |
@@ -83,7 +83,7 @@ The same document can also be edited in place with **Edit flow definition (JSON)
 | `action` | integer | yes | Action enum ordinal. See [actions/README.md](actions/README.md). An unknown ordinal fails at runtime with *"Step '%1' has no valid action in the flow definition."* |
 | `description` | string | yes | Canvas label. Also used to name the step in validation messages. |
 | `slug` | string | yes | Reference name for this step's outputs. See [Slugs](#slugs). |
-| `iconUrl` | string | recommended | The action's standard icon. The editor derives the block colour from it (for example error, sub-flow and start-flow icons). When AutoFlow Intelligence or the MCP `create_draft` tool saves a flow, a missing or empty `iconUrl` is filled with the step's standard icon; file import and the Flow API store it as written. |
+| `iconUrl` | string | recommended | The action's standard icon. The editor derives the block colour from it (for example error, sub-flow and start-flow icons). When AutoFlow Intelligence or the MCP `create_draft` tool saves a flow, `iconUrl` is set to the step's standard icon (kept as written only for a step without one, e.g. not installed here); file import and the Flow API store it as written. |
 | `terminating` | boolean | yes | Must match the action's definition (`true` for Error, SubFlow Output, …). A terminating step must be the **last** step in its sequence and must have no edges. |
 | `configuration` | object | yes | Action-specific; see the action's page. |
 | `outputs` | array | yes | Must match what the action generates from its configuration. See the action's page. |
