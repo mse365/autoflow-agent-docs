@@ -28,6 +28,7 @@ The step sends one HTTP request from the Business Central server, with SmartFiel
 | `body` | string | no | `""` | Request body, SmartText. The editor shows it only for POST, PUT and PATCH. **Ignored when `formData` has at least one named row** on a POST, PUT or PATCH. If the unresolved body is exactly one `{{slug_output.field}}` with no format suffix, one level deep into a record reference, and that field is a BLOB, Media or MediaSet field, the raw bytes are sent. A binary `responseBody` of another HTTP Request step is **not** sent as bytes but as its base64 text. With a credential, the reserved tokens `{{credential.username}}` and `{{credential.password}}` are replaced at send time (XML-escaped). |
 | `formData` | array | no | `[]` | Rows `{ "name", "value", "fileName" }` that are sent as a form instead of `body`, for POST, PUT and PATCH only. `name` is the form field name (rows with an empty name are dropped); `value` is SmartText, or exactly one SmartField naming a document or binary field to send the row as a file part; `fileName` is optional and marks the row as a file part (omit the key when empty). See [Form data](#form-data-multipart-and-url-encoded-bodies). |
 | `credentialCode` | string (max 20) | no | `""` | Code of an AutoFlow Credential in the target company. Empty means no credential; authenticate through `headers` instead. Longer values are cut to 20 characters; the lookup is not case-sensitive. |
+| `timeoutSec` | integer | no | not set | Seconds to wait for the response before the request fails with a timeout. Omit it for the Business Central default of 100 seconds. The server caps it (5 minutes by default); a longer value fails the step before anything is sent. Values of 0 or less, and non-numeric values, count as not set. Also applies to the OAuth 2.0 token request of the step's credential and to the editor's test request. |
 
 ### Credentials: what goes in the flow JSON
 
@@ -124,6 +125,7 @@ Before 27.0.40 every response body was read as text, which corrupts PDFs and ima
 | runtime | warning | `formData` is an array of `{ "name", "value", "fileName" }` objects (anything else, and rows that are not objects, are silently ignored) | – |
 | runtime | warning | `formData` rows have a non-empty `name` (the editor drops nameless rows on save; at run time they are skipped, and if no row is left the raw `body` is sent) | – |
 | runtime | warning | `formData` is only honoured for POST, PUT and PATCH; on GET or DELETE the rows are ignored without a message | – |
+| runtime | warning | `timeoutSec` is a whole number from 1 to 300 (0, negative and non-numeric values are ignored; above the server maximum the step fails) | – |
 
 There is no step-specific publish check. Only the generic dangling-reference warning applies. The live status line is advisory and does not block saving.
 
@@ -132,6 +134,7 @@ There is no step-specific publish check. Only the generic dangling-reference war
 - `The URL "%1" is not allowed by credential "%2". Allowed prefixes: %3.`: the credential's allow-list rejected the URL, and nothing was sent.
 - `Failed to obtain OAuth token for credential %1: HTTP %2. Response: %3`: the OAuth 2.0 client-credentials token request failed.
 - `OAuth token endpoint for credential %1 returned an unexpected response.`: the token response could not be read.
+- `The timeout of %1 seconds is longer than this Business Central server allows (by default 300 seconds). Enter a shorter timeout in the HTTP Request step.`: `timeoutSec` exceeds the server's maximum (NavHttpClientMaxTimeout), and nothing was sent.
 - The platform's HTTP errors: invalid URI, connection or timeout failures, or outgoing HTTP calls not allowed for the extension in this environment.
 
 ## Example
@@ -206,6 +209,7 @@ In this example, `SHOP-API` must exist as a credential with a base URL such as `
 - The editor's "Send test request" button sends a real, authenticated request. It stores nothing in the configuration. It asks for a value for every SmartField in the URL, headers, body and form-data **values** (not names or file names) and sends the form-data rows the same way the run time does, except that a file part is sent with the text you typed into the prompt: the test run has no flow context, so a document or binary field cannot be resolved there.
 - A form-data `value` must be **exactly** the SmartField to become a file part. `report: {{CreatePdf_Document}}` or `{{CreatePdf_Document;base64}}` is text, and a document reference in text resolves to the literal token. Put the document reference alone in `value` and use `fileName` only to override the name.
 - With `formData`, the multipart boundary and `Content-Type` are generated per request; the resolved rows are written to the execution log like `body` is.
+- A slow endpoint fails after 100 seconds unless `timeoutSec` is set. Raise it only as far as needed: the step blocks the flow's session while it waits.
 - Business Central sandboxes block outgoing HTTP until "Allow HttpClient Requests" is enabled for the extension.
 - `Content-Type` is matched with that exact capitalisation. A header written as `content-type` is added as a normal request header instead of the body's content type.
 - The resolved configuration, including `url`, `headers` and `body`, is written to the execution log at debug level. Only credential secrets are kept out of it.
