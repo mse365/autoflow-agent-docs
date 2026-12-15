@@ -22,7 +22,7 @@ The step resolves `message` and gets a Yes/No answer, then writes `"true"` or `"
 - **Job queue (background) run with `waitMinutes` > 0**: the question is parked and checked every 2 seconds until the deadline. A user who follows the run, or anyone who opens the execution, is asked, and the first answer wins. The job queue session stays busy while it waits. If nobody answers in time, `noGuiAnswer` applies.
 - **Any other session without a user interface** (e.g. a web service call): `noGuiAnswer` applies immediately.
 
-Without a user interface, the answer (and, for a waited question, who gave it) is written to the execution log. Business Central cannot open a dialog after the flow has written to the database, or inside the record change that started the flow. Place the step before any writing step.
+Without a user interface, the answer (and, for a waited question, who gave it) is written to the execution log. Business Central cannot open a dialog after the flow has written to the database. Place the step before any writing step. In a flow of the interactive trigger 'When a record is created or modified' (5564529) the dialog opens in the user's session. Flows of the record triggers (Global insert 5564402, Global modify 5564450, Global delete 5564451) run after the record change, never inside it: normally in the Job Queue, where the background rules above apply; in a session that cannot schedule background tasks, in the user's session after the save.
 
 ## Configuration
 
@@ -55,7 +55,6 @@ Keep the order `true` then `false`.
 | stage | severity | rule | message |
 |---|---|---|---|
 | editor | error | `message` is empty (the dialog refuses to save) | `Please fill in the highlighted fields.` |
-| publish | warning | The trigger runs inside the record change (Document modified 5564529, Global insert 5564402, Global modify 5564450, Global delete 5564451) | `The confirm dialog '%1' runs inside the record change that started the flow. Business Central does not open dialogs there, so when a user triggers the flow it fails at this step. It only works when the flow runs in the background, where the answer under 'Without a user interface' applies.` |
 | publish | warning | A writing step (insert/modify/delete/rename record, set document field values, add item tracking, set dimension values, draw number from number series) appears earlier in document order | `The confirm dialog '%1' may run after a step that writes ('%2'). Business Central cannot open a dialog once a flow has written, so the flow would fail there. Move the confirm dialog ahead of the writing steps.` |
 
 `%1` and `%2` are step **ids**. The "writes before" check walks the JSON in document order: each step, then the steps nested in its edges, depth-first. It can therefore flag a writing step on a branch that would not actually run before the dialog.
@@ -67,7 +66,7 @@ The step also has checks for an empty question (`Enter the question to ask the u
 | condition | message |
 |---|---|
 | No user interface, no answer in time, `noGuiAnswer` = 0 | `The flow runs without a user interface, so nobody can answer the confirm dialog "%1". To let the flow continue, choose Answer Yes or Answer No under "Without a user interface" in the step.` |
-| Dialog requested after the flow has written, or inside the triggering record change, in an interactive session | Business Central platform error (the dialog cannot be opened) |
+| Dialog requested after the flow has written, in an interactive session | Business Central platform error (the dialog cannot be opened) |
 
 ## Example
 

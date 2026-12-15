@@ -80,5 +80,5 @@ The example sets `name` to the field's own name on purpose. See the first gotcha
 - **Name mismatch.** The flow declares the output as `outputFields[].name`, but the run stores the value under the table field's own name, for example `No.` rather than `No`. When the two differ, `{{trigger_<name>}}` stays empty. Use the field's exact name as `name`, and check with a test run. Fields whose names contain spaces or dots may not be referenceable at all.
 - No `Rec` output. List every field you need in `outputFields`.
 - Every `outputFields[].fieldNo` must exist in the table. An unknown field number makes matching deletes fail with a Business Central error while the flow is published.
-- A **Confirm dialog** step gets a publish warning, because it runs inside the record change that started the flow.
+- A **Confirm dialog** step runs after the record change, never inside it: normally in the Job Queue, where it waits for an answer from the user following the run or opening the execution and then the step's `noGuiAnswer` applies; in a session that cannot schedule background tasks, in the user's session after the save, where the dialog opens.
 - Trigger-response steps are hidden in this flow type.

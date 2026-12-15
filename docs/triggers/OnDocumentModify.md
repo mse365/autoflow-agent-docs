@@ -53,7 +53,6 @@ Values are locale-invariant text, for example `1234.5` or `2026-10-23`. Referenc
 | publish | error (hard stop) | `tableNo` supported | Table %1 is not one of the supported tables. |
 | publish | error (hard stop) | `tableNo` is `8052` or `8062` and the app "AutoFlow for Subscription Billing" is not installed (replaces the message above) | Table %1 needs the app "%2". Install it to run flows on this table. |
 | publish | error (hard stop) | insert or modify enabled | Choose when the flow runs: on insert, on modify, or both. |
-| publish | warning | **Confirm dialog** step in the flow (a rule of that step) | The confirm dialog '%1' runs inside the record change that started the flow. Business Central does not open dialogs there, so when a user triggers the flow it fails at this step. It only works when the flow runs in the background, where the answer under 'Without a user interface' applies. |
 | editor | error | no table picked | Please fill in the highlighted fields. |
 | editor | info | status line (does not block saving) | Table %1 does not exist in this environment. / Table %1 is not supported by this trigger, so the flow would never run. |
 
