@@ -45,8 +45,6 @@ The step picker hides steps that do not apply to the flow's trigger. This is a *
 | Prevent page close (`5564419`) | OnPageClose |
 | Run SubFlow (`5564411`), Start flow (`5564424`) | never shown directly. Published SubFlows and Manual flows appear as their own tiles. |
 
-No step has a publish rule that depends on the trigger.
-
 ## Publish sequence and trigger errors
 
 When a flow is published, checks run in this order:
