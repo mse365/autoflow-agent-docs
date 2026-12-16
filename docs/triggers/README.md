@@ -45,12 +45,6 @@ The step picker hides steps that do not apply to the flow's trigger. This is a *
 | Prevent page close (`5564419`) | OnPageClose |
 | Run SubFlow (`5564411`), Start flow (`5564424`) | never shown directly. Published SubFlows and Manual flows appear as their own tiles. |
 
-Publish rules that depend on the trigger:
-
-| Step | Trigger(s) | Severity | Message |
-|---|---|---|---|
-| Confirm dialog (`5564418`) | OnDocumentModify, GlobalInsert, GlobalModify, GlobalDelete | warning | The confirm dialog '%1' runs inside the record change that started the flow. Business Central does not open dialogs there, so when a user triggers the flow it fails at this step. It only works when the flow runs in the background, where the answer under 'Without a user interface' applies. |
-
 ## Publish sequence and trigger errors
 
 When a flow is published, checks run in this order:

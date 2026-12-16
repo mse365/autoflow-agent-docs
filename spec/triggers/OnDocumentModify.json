@@ -204,7 +204,7 @@
     "Re-entrancy guard: a write that the running flow itself causes on a watched table does not start the flow again.",
     "Watch fields compare the live before-image (xRec) with the after-image using locale-invariant text; this is different from the snapshot used by 'When a record is modified'.",
     "timeoutSec is checked between steps. When it has passed, the remaining steps are skipped and the save continues without a Set document field values answer.",
-    "Confirm dialog: Business Central opens no dialog inside the record change, so a Confirm dialog step fails when a user triggers the flow. Publishing warns about it (see the Confirm dialog page). Use a release, post or page trigger to ask the user.",
+    "Confirm dialog: the dialog opens in the user's session. Place it before any writing step (see the Confirm dialog page).",
     "The picker shows 'When a record is created or modified (interactive)'; the enum caption is 'When a document is modified (interactive)'.",
     "No recurring Job Queue entry; the registration is keyed by tableNo.",
     "Picker filter: Set document field values is offered (shared with the other interactive document triggers). Respond to Webhook, Return SubFlow Output, Return PDF, Set report file name and Prevent page close are hidden."

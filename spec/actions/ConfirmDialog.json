@@ -111,13 +111,6 @@
       }
     },
     {
-      "id": "ConfirmDialog.inside-record-change",
-      "severity": "warning",
-      "stage": "publish",
-      "check": "The flow's trigger runs inside the record change that started it: trigger 5564529 (document modified, interactive), 5564402 (global insert), 5564450 (global modify) or 5564451 (global delete)",
-      "message": "The confirm dialog '%1' runs inside the record change that started the flow. Business Central does not open dialogs there, so when a user triggers the flow it fails at this step. It only works when the flow runs in the background, where the answer under 'Without a user interface' applies."
-    },
-    {
       "id": "ConfirmDialog.after-writing-step",
       "severity": "warning",
       "stage": "publish",

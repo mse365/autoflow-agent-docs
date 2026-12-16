@@ -72,6 +72,6 @@ None raised to the inserting user. Errors in the flow show up on the execution a
 ## Gotchas
 
 - Fires for inserts from any session: UI, API, posting and Job Queue.
-- Do not use a **Confirm dialog** step in these flows. Publishing warns that the confirm runs inside the record change that started the flow.
+- A **Confirm dialog** step runs after the record change, never inside it. The recurring Job Queue entry picks the flow up and runs it in the Job Queue: the question waits `waitMinutes` for an answer from anyone opening the execution, then the step's `noGuiAnswer` applies. If the run's Job Queue entry is on hold (flows are started manually, or the session cannot schedule background tasks), the flow runs when someone starts it, for example with **Run in This Session** on the execution card, and there the dialog opens.
 - Trigger-response steps (Respond to Webhook, Return SubFlow Output, Return PDF, Set report file name, Set document field values, Prevent page close) are hidden in this flow type.
 - An auto-increment key is assigned only after the insert. The engine re-resolves `Rec` by SystemId when the run starts, so `Rec` points at the stored row.
