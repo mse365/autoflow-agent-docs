@@ -67,6 +67,16 @@
       "maxLength": 20,
       "smart": "none",
       "description": "Code of an AutoFlow Credential record in the target company (environment-specific; secrets are never stored in the flow). Empty = no credential, authenticate via headers. Longer values are cut to 20 characters; matching is not case-sensitive. An unknown code is silently ignored at run time (request is sent without the credential and {{credential.*}} body tokens stay literal)."
+    },
+    {
+      "key": "timeoutSec",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "enum": null,
+      "maxLength": null,
+      "smart": "none",
+      "description": "Seconds to wait for the response before the request fails with a timeout. Omit it (or 0) for the Business Central default of 100 seconds. The Business Central server caps it (NavHttpClientMaxTimeout, 5 minutes by default); a longer value fails the step before anything is sent. A numeric string is accepted; a negative or non-numeric value counts as not set. The editor writes the key only when a value is entered. Applies to the step's request and to an OAuth 2.0 token request of its credential."
     }
   ],
   "outputs": [
@@ -171,6 +181,19 @@
       "stage": "runtime",
       "check": "Invalid URL, DNS/connection failure, timeout or an outgoing HTTP call blocked by the environment raise the platform's error and fail the step. Non-2xx responses are NOT errors.",
       "message": ""
+    },
+    {
+      "id": "HttpRequest.timeoutSec-range",
+      "severity": "warning",
+      "stage": "runtime",
+      "check": "configuration.timeoutSec, when present, should be a positive integer of at most 300 (the Business Central server default for NavHttpClientMaxTimeout). Values <= 0 or non-numeric are ignored (default 100 seconds); a value above the server's maximum fails the step with 'The timeout of %1 seconds is longer than this Business Central server allows (by default 300 seconds). Enter a shorter timeout in the HTTP Request step.'",
+      "message": "",
+      "machine": {
+        "type": "range",
+        "key": "timeoutSec",
+        "min": 1,
+        "max": 300
+      }
     }
   ],
   "notes": [
