@@ -84,7 +84,7 @@
     "KNOWN DISCREPANCY: the declared output name is outputFields[].name (editor default: PascalCase of the caption, e.g. 'No' for 'No.'), but at run time the value is stored under the table field's own name (e.g. 'No.', 'Credit Limit (LCY)', truncated to 30). When the two differ, a reference to the declared name does not receive the value. Until this is resolved, set name equal to the table field's name, or verify with a test run. Field names containing spaces or dots may not be usable in {{slug_name}} references at all.",
     "Execution is asynchronous: the delete creates a pending execution in the deleting transaction; a recurring Job Queue entry (every 5 minutes, created on publish) queues one Job Queue run per pending execution. Runs commit after every step.",
     "Every outputFields[].fieldNo must exist in the table. An unknown field number makes every delete of that table that passes the filters fail with a Business Central error while the flow is published.",
-    "Step-level rule imposed by this trigger: a Confirm dialog step gets the publish warning that it runs inside the record change that started the flow.",
+    "A Confirm dialog step runs after the record change, never inside it. The recurring Job Queue entry picks the flow up and runs it in the Job Queue: it waits waitMinutes for an answer, then noGuiAnswer applies. If the run's Job Queue entry is on hold (flows are started manually, or the session cannot schedule background tasks), the flow runs when someone starts it, for example with 'Run in This Session' on the execution card, and there the dialog opens.",
     "Picker filters: Respond to Webhook, Return SubFlow Output, Return PDF, Set report file name, Set document field values and Prevent page close are hidden."
   ]
 }
