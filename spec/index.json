@@ -289,6 +289,15 @@
       "availability": "ga"
     },
     {
+      "name": "PayloadBuilder",
+      "id": 5564435,
+      "caption": "JSON/XML Builder",
+      "category": "Data",
+      "terminating": false,
+      "group": false,
+      "availability": "ga"
+    },
+    {
       "name": "PdfPrint",
       "id": 5564410,
       "caption": "Create PDF",
