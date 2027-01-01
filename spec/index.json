@@ -370,6 +370,15 @@
       "availability": "ga"
     },
     {
+      "name": "SalesQuoteToOrder",
+      "id": 5564436,
+      "caption": "Make Order from Sales Quote",
+      "category": "Records",
+      "terminating": false,
+      "group": false,
+      "availability": "ga"
+    },
+    {
       "name": "SelectionTask",
       "id": 5564423,
       "caption": "Selection task",

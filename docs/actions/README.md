@@ -59,6 +59,7 @@ Machine-readable list: [`spec/index.json`](../../spec/index.json). The step page
 | Find Records | `5564409` |  |  | [FindRecords](FindRecords.md) |
 | Get Dimensions | `5564559` |  |  | [GetDimensions](GetDimensions.md) |
 | Insert Record | `5564405` |  |  | [InsertRecord](InsertRecord.md) |
+| Make Order from Sales Quote | `5564436` |  |  | [SalesQuoteToOrder](SalesQuoteToOrder.md) |
 | Modify Multiple Records | `5564433` |  |  | [ModifyAll](ModifyAll.md) |
 | Modify Record | `5564406` |  |  | [ModifyRecord](ModifyRecord.md) |
 | Pin Execution | `5564434` |  |  | [PinExecution](PinExecution.md) |

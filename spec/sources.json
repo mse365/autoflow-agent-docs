@@ -41,6 +41,7 @@
     "RespondToWebhook": "AutoFlow",
     "RunCodeunit": "AutoFlow",
     "RunSubFlow": "AutoFlow",
+    "SalesQuoteToOrder": "AutoFlow",
     "SelectionTask": "AutoFlow",
     "SendEmail": "AutoFlow",
     "SendNotification": "AutoFlow",

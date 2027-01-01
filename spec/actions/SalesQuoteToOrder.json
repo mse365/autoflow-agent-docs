@@ -1,0 +1,86 @@
+{
+  "kind": "action",
+  "name": "SalesQuoteToOrder",
+  "id": 5564436,
+  "caption": "Make Order from Sales Quote",
+  "category": "Records",
+  "availability": "ga",
+  "terminating": false,
+  "group": false,
+  "configuration": [
+    {
+      "key": "reference",
+      "type": "string",
+      "required": true,
+      "default": "",
+      "enum": null,
+      "maxLength": null,
+      "smart": "record",
+      "description": "SmartField reference to the sales quote (Sales Header, table 36, Document Type Quote), written as one placeholder in double braces, e.g. \"{{trigger_Rec}}\". It must resolve to a Reference (RecordId) in the flow context; surrounding whitespace is ignored. A new step in the editor is prefilled with the trigger's record if it is a Sales Header, and left empty otherwise."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "order",
+      "type": "reference",
+      "tableNo": 36,
+      "when": "always (after a successful conversion)"
+    }
+  ],
+  "rules": [
+    {
+      "id": "SalesQuoteToOrder.reference-required",
+      "severity": "error",
+      "stage": "editor",
+      "check": "configuration.reference must be present and resolvable as a record reference.",
+      "message": "Pick the sales quote to convert.",
+      "machine": {
+        "type": "required",
+        "key": "reference"
+      }
+    },
+    {
+      "id": "SalesQuoteToOrder.reference-resolvable",
+      "severity": "error",
+      "stage": "runtime",
+      "check": "The reference must resolve to a record reference in the flow context.",
+      "message": "The record \"%1\" cannot be resolved."
+    },
+    {
+      "id": "SalesQuoteToOrder.is-quote",
+      "severity": "error",
+      "stage": "runtime",
+      "check": "The referenced record must be a Sales Header (table 36) with Document Type Quote.",
+      "message": "The record %1 is not a sales quote."
+    },
+    {
+      "id": "SalesQuoteToOrder.quote-exists",
+      "severity": "error",
+      "stage": "runtime",
+      "check": "The referenced quote must still exist when the step runs.",
+      "message": "The sales quote %1 no longer exists."
+    },
+    {
+      "id": "SalesQuoteToOrder.no-open-opportunity",
+      "severity": "error",
+      "stage": "runtime",
+      "check": "No opportunity with status In Progress may be linked to the quote.",
+      "message": "Sales quote %1 is linked to opportunity %2, which is still in progress. Close the opportunity before the quote is converted to an order."
+    },
+    {
+      "id": "SalesQuoteToOrder.order-created",
+      "severity": "error",
+      "stage": "runtime",
+      "check": "The conversion must create an order (another extension may handle 'Sales-Quote to Order (Yes/No)' itself).",
+      "message": "No sales order was created from sales quote %1."
+    }
+  ],
+  "notes": [
+    "Runs Business Central's codeunit 83 'Sales-Quote to Order (Yes/No)', the one behind the Make Order action on the Sales Quote page, so subscribers of its events react as usual. The order gets the quote's header, lines, comments, links and item charges and the quote number in 'Quote No.'; the quote is deleted.",
+    "Dialogs are answered by the flow: no 'convert?' confirmation; Archive Quotes = Question archives without asking (like Always); a contact-only quote gets its customer created from the quote's customer template without asking; the new order is not opened but returned as output 'order'.",
+    "Checks of Make Order run first: a quote with a pending approval request fails with Business Central's error; a quote linked to an opportunity In Progress fails with the step's own error (Make Order would open the Close Opportunity wizard).",
+    "After the step the quote no longer exists: use {{<slug>_order}} (e.g. {{<slug>_order.No.}}) in later steps, not the quote's reference.",
+    "The conversion commits, as Make Order does: the created order stays even if a later step fails.",
+    "Free on every licence. The step needs no permission set of its own: it works with the permissions of the user the flow runs as."
+  ]
+}
