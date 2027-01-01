@@ -1,0 +1,380 @@
+{
+  "kind": "action",
+  "name": "PayloadBuilder",
+  "id": 5564435,
+  "caption": "JSON/XML Builder",
+  "category": "Data",
+  "availability": "ga",
+  "terminating": false,
+  "group": false,
+  "configuration": [
+    {
+      "key": "format",
+      "type": "string",
+      "required": false,
+      "default": "JSON",
+      "enum": [
+        "JSON",
+        "XML"
+      ],
+      "maxLength": null,
+      "smart": "none",
+      "description": "'JSON' or 'XML', compared case-insensitively; anything else counts as JSON."
+    },
+    {
+      "key": "source",
+      "type": "string",
+      "required": true,
+      "default": "",
+      "enum": null,
+      "maxLength": null,
+      "smart": "record",
+      "description": "ONE SmartField placeholder of a record reference, e.g. '{{trigger_Rec}}' (single record) or '{{FindLines_results}}' (array). Read raw, before substitution. Single: must resolve to a record. Array: a collection (Find Records results, Create Collection, Add To Collection), a reference whose relation matches several records (iterator), or an empty value from an upstream step that found nothing (= empty array) - the same resolution as the For Each Loop step."
+    },
+    {
+      "key": "sourceTable",
+      "type": "integer",
+      "required": true,
+      "default": 0,
+      "enum": null,
+      "maxLength": null,
+      "smart": "none",
+      "description": "The table number of the source. The editor derives it from the source SmartField. The structure's top-level fields are fields of this table; at runtime every source record must be of this table."
+    },
+    {
+      "key": "sourceMode",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "enum": [
+        0,
+        1
+      ],
+      "maxLength": null,
+      "smart": "none",
+      "description": "0 = single record: the payload is one JSON object (or the XML root element holding the fields). 1 = array of records: a JSON array with one object per record, or the XML root element with one item element per record."
+    },
+    {
+      "key": "rootName",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "enum": null,
+      "maxLength": null,
+      "smart": "none",
+      "description": "XML only: the name of the root element. Empty: the source table caption without spaces and punctuation (e.g. 'SalesHeader'), 'Root' when there is none. Must be a valid XML name when set."
+    },
+    {
+      "key": "itemName",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "enum": null,
+      "maxLength": null,
+      "smart": "none",
+      "description": "XML with sourceMode 1 only: the element of each record inside the root element. Empty: 'Record'. Must be a valid XML name when set."
+    },
+    {
+      "key": "nodes",
+      "type": "array",
+      "required": true,
+      "default": [],
+      "enum": null,
+      "maxLength": null,
+      "smart": "none",
+      "description": "The structure: the fields and references of the payload in output order. The editor writes a JSON array (a JSON text holding the array is accepted as well).",
+      "items": [
+        {
+          "key": "name",
+          "type": "string",
+          "required": true,
+          "default": "",
+          "enum": null,
+          "maxLength": 100,
+          "smart": "none",
+          "description": "The JSON key or XML element/attribute name. Required, unique among the siblings, no dots. For XML also a valid XML name: a letter or '_' first, then letters, digits, '-' and '_', not starting with 'xml' (any case). The editor suggests the field or table caption without spaces and punctuation ('Sell-to Customer No.' -> 'SelltoCustomerNo'), made unique with a number suffix."
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "required": true,
+          "default": "value",
+          "enum": [
+            "value",
+            "reference"
+          ],
+          "maxLength": null,
+          "smart": "none",
+          "description": "'value' = a field of the current record; 'reference' = records of another table, linked to the current record. Compared case-insensitively; anything but 'reference' counts as 'value'."
+        },
+        {
+          "key": "field",
+          "type": "integer",
+          "required": false,
+          "default": 0,
+          "enum": null,
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'value': the field NUMBER of the current record (the source table on the top level, otherwise the table of the enclosing reference). FlowFields are calculated. A number that does not exist in the table is skipped at runtime with a log entry."
+        },
+        {
+          "key": "format",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "enum": null,
+          "maxLength": 150,
+          "smart": "none",
+          "description": "type 'value': an AL format string (e.g. '<Day,2>.<Month,2>.<Year4>', '<Precision,2:2><Standard Format,0>'). With a format string the value is always written as a JSON string. An invalid format string falls back to the field's default format. Omitted when empty."
+        },
+        {
+          "key": "xmlAttribute",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "enum": null,
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'value', XML only: write the value as an attribute of the enclosing element instead of a child element. Ignored for JSON. Omitted when false."
+        },
+        {
+          "key": "table",
+          "type": "integer",
+          "required": false,
+          "default": 0,
+          "enum": null,
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'reference': the number of the referenced table. Required for a reference."
+        },
+        {
+          "key": "cardinality",
+          "type": "string",
+          "required": false,
+          "default": "single",
+          "enum": [
+            "single",
+            "array"
+          ],
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'reference': 'single' = the first matching record as an object (JSON null / empty XML element when none matches); 'array' = all matching records (JSON array, [] when none match). Compared case-insensitively; anything but 'array' counts as 'single'."
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "enum": null,
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'reference': the key the linked records are read in, as the comma-joined AL field NAMES of an active table key without spaces after commas (e.g. 'Document Type,Document No.,Line No.'). Empty or omitted = primary key. A key that no longer exists falls back to the primary key with a log entry."
+        },
+        {
+          "key": "descending",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "enum": null,
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'reference': read the linked records in descending key order (for 'single': the last one). Omitted when false."
+        },
+        {
+          "key": "xmlItemName",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "enum": null,
+          "maxLength": 100,
+          "smart": "none",
+          "description": "type 'reference' with cardinality 'array', XML only: when set, the records are wrapped in one element named after the reference, each record an element named xmlItemName (<Lines><Line/>...</Lines>). Empty: the reference element repeats once per record (<Lines/><Lines/>). Must be a valid XML name. Omitted when empty."
+        },
+        {
+          "key": "relation",
+          "type": "array",
+          "required": false,
+          "default": [],
+          "enum": null,
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'reference': the filters that link the referenced table to the current record, applied together. An empty list reads the whole table.",
+          "items": [
+            {
+              "key": "target",
+              "type": "integer",
+              "required": true,
+              "default": 0,
+              "enum": null,
+              "maxLength": null,
+              "smart": "none",
+              "description": "Field NUMBER in the referenced table that is filtered."
+            },
+            {
+              "key": "type",
+              "type": "string",
+              "required": true,
+              "default": "field",
+              "enum": [
+                "field",
+                "const",
+                "filter"
+              ],
+              "maxLength": null,
+              "smart": "none",
+              "description": "How the target field is filtered: 'field' = equal to the value of a field of the PARENT record (the record one level up), 'const' = equal to a fixed value (SetRange for Code/Text fields, otherwise SetFilter), 'filter' = a BC filter expression. Compared case-insensitively; anything else counts as 'field'."
+            },
+            {
+              "key": "value",
+              "type": "string",
+              "required": true,
+              "default": "",
+              "enum": null,
+              "maxLength": 250,
+              "smart": "text",
+              "description": "type 'field': the field NUMBER of the parent record (as a number or numeric text). type 'const' / 'filter': the value or filter expression, SmartText ({{...}} is resolved against the flow context before the step runs). Cut to 250 characters."
+            }
+          ]
+        },
+        {
+          "key": "nodes",
+          "type": "array",
+          "required": false,
+          "default": [],
+          "enum": null,
+          "maxLength": null,
+          "smart": "none",
+          "description": "type 'reference': the fields and references of the referenced records - the same node shape, nested as deep as needed."
+        }
+      ]
+    },
+    {
+      "key": "structureTable",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "enum": null,
+      "maxLength": null,
+      "smart": "none",
+      "description": "The table the structure was defined for (written by the editor, = sourceTable). When it is set and differs from sourceTable, validation fails: the structure's field numbers belong to another table."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "payload",
+      "type": "value",
+      "tableNo": null,
+      "when": "always; the JSON or XML text"
+    }
+  ],
+  "rules": [
+    {
+      "id": "PayloadBuilder.source-required",
+      "severity": "error",
+      "stage": "publish",
+      "check": "configuration.source must be exactly one SmartField placeholder ({{name}}).",
+      "message": "Pick the source record: one SmartField reference ({{name}}), for example the trigger record or the results of Find Records.",
+      "machine": {
+        "type": "required",
+        "key": "source"
+      }
+    },
+    {
+      "id": "PayloadBuilder.sourceTable-required",
+      "severity": "error",
+      "stage": "publish",
+      "check": "configuration.sourceTable must be non-zero when a source is set.",
+      "message": "The source does not point to a record. Pick a reference SmartField.",
+      "machine": {
+        "type": "range",
+        "key": "sourceTable",
+        "min": 1
+      }
+    },
+    {
+      "id": "PayloadBuilder.rootName-valid",
+      "severity": "error",
+      "stage": "publish",
+      "check": "format XML: a non-empty rootName must be a valid XML name.",
+      "message": "The root element \"%1\" is not a valid XML name."
+    },
+    {
+      "id": "PayloadBuilder.itemName-valid",
+      "severity": "error",
+      "stage": "publish",
+      "check": "format XML: a non-empty itemName must be a valid XML name.",
+      "message": "The item element \"%1\" is not a valid XML name."
+    },
+    {
+      "id": "PayloadBuilder.nodes-required",
+      "severity": "error",
+      "stage": "publish",
+      "check": "configuration.nodes must contain at least one node.",
+      "message": "Define the structure: add at least one field or reference."
+    },
+    {
+      "id": "PayloadBuilder.structureTable-match",
+      "severity": "error",
+      "stage": "publish",
+      "check": "When structureTable and sourceTable are both non-zero they must be equal.",
+      "message": "The structure was defined for table %1, but the source is table %2. Open \"Define structure\" to adjust it."
+    },
+    {
+      "id": "PayloadBuilder.name-required",
+      "severity": "error",
+      "stage": "publish",
+      "check": "Every node needs a non-empty name.",
+      "message": "Every field and reference needs a name (under %1)."
+    },
+    {
+      "id": "PayloadBuilder.name-valid",
+      "severity": "error",
+      "stage": "publish",
+      "check": "A name must not contain a dot; for XML it must be a valid XML name (letter or '_' first, then letters, digits, '-', '_'; not starting with 'xml').",
+      "message": "\"%1\" is not a valid name. Use letters, digits, \"-\" and \"_\", starting with a letter or \"_\" (no dots)."
+    },
+    {
+      "id": "PayloadBuilder.name-unique",
+      "severity": "error",
+      "stage": "publish",
+      "check": "Names must be unique among the siblings of one level.",
+      "message": "The name \"%1\" is used twice under %2. Names must be unique on one level."
+    },
+    {
+      "id": "PayloadBuilder.field-required",
+      "severity": "error",
+      "stage": "publish",
+      "check": "A value node needs a non-zero field.",
+      "message": "\"%1\" has no field."
+    },
+    {
+      "id": "PayloadBuilder.table-required",
+      "severity": "error",
+      "stage": "publish",
+      "check": "A reference node needs a non-zero table.",
+      "message": "The reference \"%1\" has no table."
+    },
+    {
+      "id": "PayloadBuilder.source-resolvable",
+      "severity": "error",
+      "stage": "runtime",
+      "check": "The source must resolve to a record (single) or a list of records (array).",
+      "message": "The source %1 does not resolve to a record or a list of records."
+    },
+    {
+      "id": "PayloadBuilder.source-table",
+      "severity": "error",
+      "stage": "runtime",
+      "check": "Every source record must belong to sourceTable.",
+      "message": "The source points to table %1, but the structure is defined for table %2."
+    }
+  ],
+  "notes": [
+    "JSON values are typed: Integer, BigInteger and Decimal fields are numbers, Boolean fields true/false; every other field is a string in XML format (dates and times ISO 8601, e.g. '2027-01-31', decimals with a point), Option and Enum fields as their value NAME, Blob and Media as Base64, MediaSet empty. A format string always makes a string.",
+    "XML: no namespaces; the payload starts with <?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?> and has no indentation. A value field becomes a child element (empty element for an empty value) unless xmlAttribute is true. A single reference becomes one element, empty when no record matches.",
+    "Single source that no longer exists: JSON 'null', XML an empty root element. Array source with no records: JSON '[]', XML an empty root element.",
+    "The runtime log lists '%1 built from %2 record(s), %3 characters.' plus one warning per field, relation field or key that no longer exists ('Field %1 does not exist in table %2 (%3) and was skipped.', 'Relation field %1 does not exist and was ignored for \"%2\".', 'The key \"%1\" does not exist in table %2 any more; \"%3\" was read on the primary key.').",
+    "The editor's 'Define structure' button opens a tree like the SmartField picker: add fields of a table and references to other tables on any level, edit or reorder them. References are defined like SmartField references (table, relation field/const/filter, key, sort order) plus Single record / Array.",
+    "To send the payload, bind {{<slug>_payload}} to the body of an HTTP Request or Azure Blob Put step. Free on every licence."
+  ]
+}

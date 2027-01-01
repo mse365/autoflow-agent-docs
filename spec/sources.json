@@ -32,6 +32,7 @@
     "ModifyRecord": "AutoFlow",
     "NoSeriesDraw": "AutoFlow",
     "Parser": "AutoFlow",
+    "PayloadBuilder": "AutoFlow",
     "PdfPrint": "AutoFlow",
     "PdfReturn": "AutoFlow",
     "PinExecution": "AutoFlow",

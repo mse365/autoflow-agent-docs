@@ -27,6 +27,7 @@ Machine-readable list: [`spec/index.json`](../../spec/index.json). The step page
 | Create Element | `202` |  |  | [ElementCreate](ElementCreate.md) |
 | Edit XML/JSON Document | `5564561` |  |  | [EditDocument](EditDocument.md) |
 | Encode / Decode | `5564431` |  |  | [EncodeDecode](EncodeDecode.md) |
+| JSON/XML Builder | `5564435` |  |  | [PayloadBuilder](PayloadBuilder.md) |
 | Parser | `5564403` |  |  | [Parser](Parser.md) |
 | Set Element | `203` |  |  | [ElementSet](ElementSet.md) |
 
