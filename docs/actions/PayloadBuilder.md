@@ -74,7 +74,7 @@ The editor omits `format`, `xmlAttribute`, `key`, `descending` and `xmlItemName`
 | publish | error | XML, invalid `rootName` | `The root element "%1" is not a valid XML name.` |
 | publish | error | XML, invalid `itemName` | `The item element "%1" is not a valid XML name.` |
 | publish | error | `nodes` empty | `Define the structure: add at least one field or reference.` |
-| publish | error | `structureTable` ≠ `sourceTable` | `The structure was defined for table %1, but the source is table %2. Open "Define structure" to adjust it.` |
+| publish | error | `structureTable` ≠ `sourceTable` | `The structure was defined for table %1, but the source is table %2. Pick the previous source again, or add a field to start a new structure.` |
 | publish | error | node without name | `Every field and reference needs a name (under %1).` |
 | publish | error | invalid name | `"%1" is not a valid name. Use letters, digits, "-" and "_", starting with a letter or "_" (no dots).` |
 | publish | error | duplicate name on one level | `The name "%1" is used twice under %2. Names must be unique on one level.` |

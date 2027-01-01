@@ -317,7 +317,7 @@
       "severity": "error",
       "stage": "publish",
       "check": "When structureTable and sourceTable are both non-zero they must be equal.",
-      "message": "The structure was defined for table %1, but the source is table %2. Open \"Define structure\" to adjust it."
+      "message": "The structure was defined for table %1, but the source is table %2. Pick the previous source again, or add a field to start a new structure."
     },
     {
       "id": "PayloadBuilder.name-required",
@@ -374,7 +374,7 @@
     "XML: no namespaces; the payload starts with <?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?> and has no indentation. A value field becomes a child element (empty element for an empty value) unless xmlAttribute is true. A single reference becomes one element, empty when no record matches.",
     "Single source that no longer exists: JSON 'null', XML an empty root element. Array source with no records: JSON '[]', XML an empty root element.",
     "The runtime log lists '%1 built from %2 record(s), %3 characters.' plus one warning per field, relation field or key that no longer exists ('Field %1 does not exist in table %2 (%3) and was skipped.', 'Relation field %1 does not exist and was ignored for \"%2\".', 'The key \"%1\" does not exist in table %2 any more; \"%3\" was read on the primary key.').",
-    "The editor's 'Define structure' button opens a tree like the SmartField picker: add fields of a table and references to other tables on any level, edit or reorder them. References are defined like SmartField references (table, relation field/const/filter, key, sort order) plus Single record / Array.",
+    "In the editor the structure is a tree right in the step configuration: '+ Field' and '+ Reference' add nodes on the top level or below a reference, the pencil (or a double click) opens a node's card, the drag handle reorders siblings, the bin removes a node with everything below it, and the Single record / Array badge of a reference switches its cardinality. References are defined like SmartField references (table, filters on a field of the parent record / a constant / a filter expression, key, sort order). The editor adds display-only keys starting with '__' while editing and never stores them.",
     "To send the payload, bind {{<slug>_payload}} to the body of an HTTP Request or Azure Blob Put step. Free on every licence."
   ]
 }
